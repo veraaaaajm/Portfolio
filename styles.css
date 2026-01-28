@@ -1146,6 +1146,7 @@ body {
         grid-template-columns: 1fr;
         gap: 1.5rem;
         padding: 1.5rem;
+        flex-direction: column;
     }
     
     .projects-grid {
@@ -1154,10 +1155,27 @@ body {
     
     .project-images {
         gap: 0.75rem;
+        width: 100%;
     }
     
     .project-img {
         height: 200px;
+        border-radius: 12px;
+    }
+    
+    .project-content {
+        width: 100%;
+    }
+    
+    .project-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    
+    .project-img::before {
+        font-size: 0.85rem;
+        padding: 0.6rem 1.5rem;
     }
     
     .section-title {
@@ -1184,26 +1202,33 @@ body {
     }
     
     .lightbox {
-        padding: 1rem;
+        padding: 0.5rem;
     }
     
     .lightbox-close {
-        top: -50px;
-        right: 50%;
-        transform: translateX(50%);
-        width: 45px;
-        height: 45px;
-        font-size: 1.5rem;
+        top: 10px;
+        right: 10px;
+        width: 40px;
+        height: 40px;
+        font-size: 1.3rem;
+        transform: none;
     }
     
     .lightbox-close:hover {
-        transform: translateX(50%) rotate(90deg) scale(1.1);
+        transform: rotate(90deg) scale(1.1);
     }
     
     .lightbox-img {
-        max-height: 70vh;
-        border-radius: 15px;
+        max-height: 80vh;
+        max-width: 100%;
+        border-radius: 12px;
         border-width: 2px;
+    }
+    
+    .lightbox-content {
+        max-width: 100%;
+        max-height: 100%;
+        padding: 0;
     }
     
     .about-heading {
@@ -1233,17 +1258,38 @@ body {
     
     .projects-grid {
         grid-template-columns: 1fr;
-        gap: 1.2rem;
+        gap: 1.5rem;
     }
     
-    .lightbox-content {
-        max-width: 95%;
+    .project-card {
+        padding: 1.2rem;
     }
     
-    .lightbox-close {
-        top: -40px;
-        width: 35px;
-        height: 35px;
+    .project-img {
+        height: 180px;
+    }
+    
+    .project-title {
         font-size: 1.2rem;
+    }
+    
+    .project-description {
+        font-size: 0.9rem;
+    }
+    
+    .role-badge {
+        font-size: 0.7rem;
+        padding: 0.4rem 1rem;
+    }
+    
+    .tech-tag {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.8rem;
+    }
+    
+    .project-img::before {
+        font-size: 0.75rem;
+        padding: 0.5rem 1.2rem;
+    }
     }
 }
