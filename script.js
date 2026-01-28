@@ -12,7 +12,6 @@ const contactForm = document.getElementById('contactForm');
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
 const lightboxClose = document.getElementById('lightboxClose');
-const projectImages = document.querySelectorAll('.project-img');
 
 // Navbar scroll effect
 window.addEventListener('scroll', () => {
@@ -125,36 +124,93 @@ contactForm.addEventListener('submit', (e) => {
 // Image Lightbox Functionality
 // ==========================================
 
-// Open lightbox when clicking project images
-projectImages.forEach(img => {
-    img.addEventListener('click', () => {
-        lightbox.classList.add('active');
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        document.body.style.overflow = 'hidden'; // Prevent scrolling
+// Function to initialize lightbox for all project images
+function initializeLightbox() {
+    const allProjectImages = document.querySelectorAll('.project-img');
+    
+    console.log('Found', allProjectImages.length, 'project images');
+    
+    if (allProjectImages.length === 0) {
+        console.error('No project images found! Check if images have class "project-img"');
+        return;
+    }
+    
+    allProjectImages.forEach((img, index) => {
+        console.log('Attaching click to image', index, img.src);
+        
+        // Remove any existing listeners
+        img.removeEventListener('click', handleImageClick);
+        
+        // Add click event listener
+        img.addEventListener('click', handleImageClick);
+        
+        // Add visual feedback on mouseenter
+        img.addEventListener('mouseenter', function() {
+            this.style.cursor = 'zoom-in';
+        });
     });
-});
+}
+
+// Handle image click
+function handleImageClick(e) {
+    const img = e.currentTarget;
+    console.log('Image clicked:', img.src);
+    
+    if (!lightbox || !lightboxImg) {
+        console.error('Lightbox elements not found!');
+        return;
+    }
+    
+    lightbox.classList.add('active');
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    document.body.style.overflow = 'hidden';
+    
+    // Add fade-in effect to lightbox image
+    lightboxImg.style.opacity = '0';
+    setTimeout(() => {
+        lightboxImg.style.opacity = '1';
+    }, 50);
+}
 
 // Close lightbox
 function closeLightbox() {
     lightbox.classList.remove('active');
-    document.body.style.overflow = 'auto'; // Re-enable scrolling
+    document.body.style.overflow = 'auto';
+    lightboxImg.src = '';
 }
 
-lightboxClose.addEventListener('click', closeLightbox);
+// Event listeners for closing lightbox
+if (lightboxClose) {
+    lightboxClose.addEventListener('click', closeLightbox);
+}
 
 // Close lightbox when clicking outside the image
-lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) {
+if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+            closeLightbox();
+        }
+    });
+}
+
+// Close lightbox with Escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox && lightbox.classList.contains('active')) {
         closeLightbox();
     }
 });
 
-// Close lightbox with Escape key
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-        closeLightbox();
-    }
+// Initialize lightbox when DOM is fully loaded
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM Content Loaded - Initializing lightbox');
+    initializeLightbox();
+});
+
+// Also initialize on window load as backup
+window.addEventListener('load', function() {
+    console.log('Window Loaded - Re-initializing lightbox');
+    initializeLightbox();
 });
 
 // ==========================================
